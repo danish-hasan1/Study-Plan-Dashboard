@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import {
   Home,
@@ -11,7 +12,10 @@ import {
   CalendarCheck,
   CalendarRange,
   Settings as SettingsIcon,
+  Sun,
+  Moon,
 } from "lucide-react";
+import { useStore } from "../store/useStore";
 
 const NAV = [
   { to: "/", label: "Home", icon: Home, end: true },
@@ -26,6 +30,28 @@ const NAV = [
   { to: "/quarterly-review", label: "Quarterly Review", icon: CalendarRange },
   { to: "/settings", label: "Settings", icon: SettingsIcon },
 ];
+
+function ThemeToggle() {
+  const { settings, updateSettings } = useStore();
+  const theme = settings.theme || "light";
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => updateSettings({ theme: theme === "light" ? "dark" : "light" })}
+      className="inline-flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg border w-full justify-center"
+      style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}
+      aria-label="Toggle color theme"
+    >
+      {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+      {theme === "light" ? "Dark mode" : "Light mode"}
+    </button>
+  );
+}
 
 export default function Layout() {
   return (
@@ -63,6 +89,9 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
+        <div className="px-3 pb-5">
+          <ThemeToggle />
+        </div>
       </aside>
       <main className="flex-1 min-w-0">
         <div className="max-w-6xl mx-auto px-8 py-8">

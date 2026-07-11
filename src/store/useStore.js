@@ -31,6 +31,7 @@ export const useStore = create(
       settings: {
         groqApiKey: "",
         model: "llama-3.3-70b-versatile",
+        theme: "light",
       },
 
       // ---- settings ----
