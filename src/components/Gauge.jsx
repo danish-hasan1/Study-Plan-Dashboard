@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 function statusColor(value) {
   if (value >= 70) return "var(--status-good)";
   if (value >= 40) return "var(--status-warning)";
@@ -11,6 +13,7 @@ function statusLabel(value) {
 }
 
 export default function Gauge({ value, label = "Executive Readiness", size = 200 }) {
+  const filterId = useId();
   const pct = Math.max(0, Math.min(100, value));
   const radius = size / 2 - 14;
   const circumference = Math.PI * radius; // semicircle
@@ -20,6 +23,11 @@ export default function Gauge({ value, label = "Executive Readiness", size = 200
   return (
     <div className="flex flex-col items-center">
       <svg width={size} height={size / 2 + 20} viewBox={`0 0 ${size} ${size / 2 + 20}`}>
+        <defs>
+          <filter id={filterId} x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="1" stdDeviation="2.5" floodColor={color} floodOpacity="0.35" />
+          </filter>
+        </defs>
         <path
           d={`M 14 ${size / 2} A ${radius} ${radius} 0 0 1 ${size - 14} ${size / 2}`}
           fill="none"
@@ -35,14 +43,15 @@ export default function Gauge({ value, label = "Executive Readiness", size = 200
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
-          style={{ transition: "stroke-dashoffset 0.4s ease" }}
+          filter={`url(#${filterId})`}
+          style={{ transition: "stroke-dashoffset 0.5s ease" }}
         />
         <text
           x={size / 2}
           y={size / 2 - 6}
           textAnchor="middle"
           fontSize={size * 0.19}
-          fontWeight={600}
+          fontWeight={700}
           fill="var(--text-primary)"
           className="tabular-nums"
         >

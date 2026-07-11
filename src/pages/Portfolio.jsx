@@ -63,7 +63,7 @@ export default function Portfolio() {
         {portfolioProjects.map((project) => {
           const linkedCourses = courses.filter((c) => project.courseIds.includes(c.id));
           return (
-            <Card key={project.id}>
+            <Card key={project.id} hoverable>
               <div className="flex items-start justify-between gap-3">
                 <h2 className="text-base font-semibold" style={{ color: "var(--text-primary)" }}>
                   {project.title}

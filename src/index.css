@@ -22,6 +22,11 @@
   --status-serious: #ec835a;
   --status-critical: #d03b3b;
 
+  --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.04);
+  --shadow-md: 0 1px 2px rgba(11, 11, 11, 0.04), 0 8px 24px -8px rgba(11, 11, 11, 0.1);
+  --shadow-lg: 0 2px 4px rgba(11, 11, 11, 0.05), 0 16px 40px -12px rgba(11, 11, 11, 0.14);
+  --ring: rgba(42, 120, 214, 0.35);
+
   color-scheme: light dark;
 }
 
@@ -42,6 +47,11 @@
     --series-4: #008300;
     --series-5: #9085e9;
     --series-6: #e66767;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+    --ring: rgba(57, 135, 229, 0.4);
   }
 }
 
@@ -61,6 +71,11 @@
   --series-4: #008300;
   --series-5: #9085e9;
   --series-6: #e66767;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+  --ring: rgba(57, 135, 229, 0.4);
 }
 
 :root[data-theme="light"] {
@@ -79,6 +94,11 @@
   --series-4: #008300;
   --series-5: #4a3aa7;
   --series-6: #e34948;
+
+  --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.04);
+  --shadow-md: 0 1px 2px rgba(11, 11, 11, 0.04), 0 8px 24px -8px rgba(11, 11, 11, 0.1);
+  --shadow-lg: 0 2px 4px rgba(11, 11, 11, 0.05), 0 16px 40px -12px rgba(11, 11, 11, 0.14);
+  --ring: rgba(42, 120, 214, 0.35);
 }
 
 html,
@@ -92,6 +112,8 @@ body {
   background: var(--surface-page);
   color: var(--text-primary);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::-webkit-scrollbar {
@@ -101,4 +123,41 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--baseline);
   border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes ecos-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ecos-page {
+  animation: ecos-fade-up 0.28s ease-out;
+}
+
+.ecos-card {
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ecos-card--hoverable:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecos-page {
+    animation: none;
+  }
 }

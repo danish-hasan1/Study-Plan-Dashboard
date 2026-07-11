@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Home,
   BookOpen,
@@ -43,7 +43,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={() => updateSettings({ theme: theme === "light" ? "dark" : "light" })}
-      className="inline-flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg border w-full justify-center"
+      className="inline-flex items-center gap-2 text-xs font-medium px-3 py-2.5 rounded-xl border w-full justify-center transition-colors hover:bg-[var(--surface-page)]"
       style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}
       aria-label="Toggle color theme"
     >
@@ -54,18 +54,32 @@ function ThemeToggle() {
 }
 
 export default function Layout() {
+  const location = useLocation();
+
   return (
     <div className="flex min-h-screen">
       <aside
         className="w-64 shrink-0 border-r flex flex-col"
         style={{ background: "var(--surface-1)", borderColor: "var(--border)" }}
       >
-        <div className="px-5 py-5">
-          <div className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>
-            ECOS
+        <div className="px-5 py-6 flex items-center gap-2.5">
+          <div
+            className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm shrink-0"
+            style={{
+              background: "linear-gradient(135deg, var(--series-1), var(--series-5))",
+              color: "#fff",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            E
           </div>
-          <div className="text-xs" style={{ color: "var(--text-muted)" }}>
-            Executive Career Operating System
+          <div className="min-w-0">
+            <div className="text-base font-bold leading-tight" style={{ color: "var(--text-primary)" }}>
+              ECOS
+            </div>
+            <div className="text-[11px] leading-tight truncate" style={{ color: "var(--text-muted)" }}>
+              Executive Career OS
+            </div>
           </div>
         </div>
         <nav className="flex-1 px-3 space-y-0.5 overflow-y-auto pb-4">
@@ -75,17 +89,18 @@ export default function Layout() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
-                  isActive ? "font-semibold" : ""
+                `group relative flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-all duration-150 ${
+                  isActive ? "font-semibold" : "hover:bg-[var(--surface-page)]"
                 }`
               }
               style={({ isActive }) => ({
                 background: isActive ? "var(--series-1)" : "transparent",
                 color: isActive ? "#fff" : "var(--text-secondary)",
+                boxShadow: isActive ? "var(--shadow-sm)" : "none",
               })}
             >
-              <Icon size={16} />
-              {label}
+              <Icon size={16} className="shrink-0" />
+              <span className="truncate">{label}</span>
             </NavLink>
           ))}
         </nav>
@@ -94,7 +109,7 @@ export default function Layout() {
         </div>
       </aside>
       <main className="flex-1 min-w-0">
-        <div className="max-w-6xl mx-auto px-8 py-8">
+        <div key={location.pathname} className="ecos-page max-w-6xl mx-auto px-8 py-8">
           <Outlet />
         </div>
       </main>

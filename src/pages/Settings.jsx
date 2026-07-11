@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import { Download, Upload, RotateCcw } from "lucide-react";
 import { useStore } from "../store/useStore";
 import Card from "../components/Card";
+import Button from "../components/Button";
 
 const MODELS = [
   "llama-3.3-70b-versatile",
@@ -102,35 +104,24 @@ export default function Settings() {
 
       <Card title="Data">
         <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={handleExport}
-            className="text-sm font-medium px-3 py-1.5 rounded-md border"
-            style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}
-          >
+          <Button variant="secondary" icon={Download} onClick={handleExport}>
             Export data (JSON)
-          </button>
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="text-sm font-medium px-3 py-1.5 rounded-md border"
-            style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}
-          >
+          </Button>
+          <Button variant="secondary" icon={Upload} onClick={() => fileInputRef.current?.click()}>
             Import data
-          </button>
+          </Button>
           <input ref={fileInputRef} type="file" accept="application/json" className="hidden" onChange={handleImportFile} />
-          <button
-            type="button"
+          <Button
+            variant="danger"
+            icon={RotateCcw}
             onClick={() => {
               if (window.confirm("Reset all data back to the seed roadmap? This cannot be undone.")) {
                 resetData();
               }
             }}
-            className="text-sm font-medium px-3 py-1.5 rounded-md"
-            style={{ background: "var(--status-critical)", color: "#fff" }}
           >
             Reset to seed data
-          </button>
+          </Button>
         </div>
         {importError && (
           <p className="text-xs mt-2" style={{ color: "var(--status-critical)" }}>

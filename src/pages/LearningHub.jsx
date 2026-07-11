@@ -48,7 +48,7 @@ export default function LearningHub() {
                 <Link
                   key={course.id}
                   to={`/course/${course.id}`}
-                  className="flex items-center justify-between px-3 py-3 rounded-lg hover:opacity-80 transition-opacity"
+                  className="flex items-center justify-between px-3 py-3 rounded-lg transition-all duration-150 hover:bg-[var(--surface-page)] hover:translate-x-0.5"
                   style={{ borderTop: "1px solid var(--border)" }}
                 >
                   <div className="min-w-0">
